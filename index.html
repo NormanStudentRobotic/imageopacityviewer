@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Layered Image Opacity Viewer — Blend Modes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <h2>Layers</h2>
+      <div class="hint">Tambah gambar, atur <em>opacity</em>, dan pilih <em>blend mode</em> per layer.</div>
+
+      <div class="controls">
+        <label class="btn primary" for="fileInput">+ Tambah Gambar</label>
+        <input id="fileInput" type="file" accept="image/*" multiple />
+        <button class="btn" id="clearAll">Hapus Semua</button>
+      </div>
+
+      <div id="layers" class="layers" aria-live="polite"></div>
+    </aside>
+
+    <main class="panel stage-wrap">
+      <h2>Canvas</h2>
+      <div id="stage" class="stage" role="img" aria-label="Area tumpukan gambar (blend)"></div>
+      <p class="small tip">Urutan teratas = di atas. Blend mode memakai <code>mix-blend-mode</code> CSS (normal, multiply, screen, overlay, dst.).</p>
+    </main>
+  </div>
+
+  <div class="footer small">Static HTML + CSS + JS — per-layer blend mode.</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
